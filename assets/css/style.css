@@ -1,0 +1,101 @@
+:root{--utama:#16834A;--muda:#DDF3E3;--putih:#fff;--bg:#F3F5F3;--teks:#252525;--abu:#6B7280;--garis:#E5E7EB;--baik:#16834A;--cukup:#EAB308;--kurang:#DC2626}
+*{box-sizing:border-box;margin:0}body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--teks);line-height:1.6}
+a{color:var(--utama);text-decoration:none}p,small,dt{color:var(--abu)}h1{font-size:32px;line-height:1.3}h1 span{color:var(--utama);display:block}h2{font-size:22px}h3{font-size:16px}
+.tombol{display:inline-block;background:var(--utama);color:var(--putih);border:0;border-radius:99px;padding:10px 24px;font:600 14px Poppins,sans-serif;cursor:pointer}
+.kartu{background:var(--putih);border:1px solid var(--garis);border-radius:16px;padding:24px;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:500;margin:12px 0}input,select{display:block;width:100%;padding:11px;border:1px solid var(--garis);border-radius:10px;font:14px Poppins,sans-serif;margin-top:4px}
+.pesan{background:var(--muda);color:var(--teks);padding:10px 14px;border-radius:10px;margin:12px 0}
+.merek{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}.merek img{width:44px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 8%;background:var(--muda)}.nav span a{margin-left:12px}
+.hero{display:flex;gap:40px;align-items:center;justify-content:space-between;padding:56px 8%;background:var(--muda)}.hero>div{max-width:520px}.hero p{margin:16px 0}.hero>img{width:min(340px,40%);background:var(--putih);border-radius:20px;padding:30px}
+.aspek{padding:48px 8%;background:var(--putih);text-align:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}.aspek .kartu{background:var(--bg)}
+.edukasi{margin:40px 8%}footer{background:var(--teks);padding:32px 8%;color:var(--putih)}footer p{color:var(--garis)}
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr minmax(0,440px);gap:48px;align-items:center;padding:32px 8%;background:var(--muda)}.auth img{width:240px;border-radius:20px}.auth .tombol{width:100%}
+.sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:var(--putih);padding:20px;display:flex;flex-direction:column;gap:8px}
+.menu{display:block;width:100%;text-align:left;padding:10px 16px;border:0;border-radius:99px;background:none;color:var(--teks);font:500 14px Poppins,sans-serif;cursor:pointer}.menu.aktif{background:var(--utama);color:var(--putih)}.keluar{margin-top:auto}
+.konten{margin-left:230px;padding:24px 32px;min-height:100vh}.topbar{text-align:right;margin-bottom:20px}.topbar small{display:block}
+.identitas{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:20px}.identitas small{margin-left:auto}.avatar{width:72px;height:72px;border-radius:50%;background:var(--muda);color:var(--utama);display:grid;place-items:center;font-size:24px;font-weight:600}
+.dua{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.dua div{background:var(--bg);padding:12px 16px;border-radius:10px}dd{font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.hero{flex-direction:column}.hero>img{width:70%}.auth{grid-template-columns:1fr}.sidebar{position:static;width:100%}.konten{margin:0;padding:16px}}
+
+:root{--bg:#EEFCF3;--muda:#DDF7E6}
+.nav{background:#EEFCF3}
+.hero{background:radial-gradient(circle at 10% 10%,#CFF5DC,#EEFCF3 60%)}
+.hero h1 span{text-decoration:underline wavy #A7E3BC 1px;text-underline-offset:8px}
+.label{display:inline-block;background:var(--muda);color:var(--utama);border-radius:99px;padding:4px 14px;font-size:12px;font-weight:600;margin-bottom:12px}
+.hero-gambar{position:relative;width:min(420px,100%);padding:55px 35px;flex-shrink:0}
+.hero-gambar img{display:block;width:100%;background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px #16834a1f}
+.chip{display:inline-block;background:#fff;border-radius:12px;padding:6px 12px;font-size:12px;font-weight:600;box-shadow:0 4px 14px #16834a26}
+.hero-gambar .chip{position:absolute}
+.c1{top:15px;left:0}.c2{top:10px;right:0}.c3{bottom:15px;left:0}.c4{bottom:10px;right:0}
+.aspek .kartu{background:#F0FBF4;border:0}
+.ikon{font-size:26px}
+.edukasi{display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,#E6F9ED,#CDEFDA)}
+.edukasi div{flex:1;min-width:240px}
+.edukasi img{width:min(300px,100%);border-radius:14px}
+footer{background:#26332A}
+footer b{color:#7DDBA0}
+.auth{position:relative;padding-top:80px;background:radial-gradient(circle at 90% 90%,#CFF5DC,#F2FCF6 55%)}
+.kembali{position:absolute;top:24px;right:8%}
+.hak{grid-column:1/-1;text-align:center;font-size:12px}
+.konten{background:#EEFCF3}
+
+/* Hilangkan latar putih gambar atas */
+.hero-gambar img{background:none;box-shadow:none;padding:0}
+
+/* Hilangkan garis bawah "Pola Hidup Sehat" */
+.hero h1 span{text-decoration:none}
+
+/* Beranda dan Masuk sedikit lebih tebal, Sehatify tetap paling menonjol */
+.nav a:not(.merek):not(.tombol){font-weight:600;font-size:15px}
+.nav .merek{font-weight:700;font-size:20px}
+
+/* Ukuran buku catatan */
+.edukasi{justify-content:space-between;padding:24px 40px}
+.edukasi img{width:min(320px,100%);margin:0 auto;border-radius:0}
+/* Ukuran gambar cycle */
+.hero-gambar img{width:80%;margin:0 auto}
+
+/* ===== Rapikan Login & Registrasi ===== */
+@media(min-width:761px){
+  .auth{padding:56px 8% 10px;grid-template-rows:1fr auto;row-gap:8px}
+}
+
+/* Logo di tengah teks sebelah kiri */
+.auth>section:not(.kartu){width:fit-content;max-width:100%}
+.auth>section:not(.kartu) img{display:block;width:220px;margin:16px auto}
+.auth>section:not(.kartu) br{display:none}
+
+/* Judul dan "Daftar / Login" di tengah kotak */
+.auth .kartu{margin:0;padding:20px 32px}
+.auth .kartu>h2{text-align:center}
+.auth .kartu>p:not(.pesan){text-align:center;margin-top:10px;font-size:14px}
+
+/* Kotak Registrasi dibuat lebih ringkas */
+.auth:has(input[name="nama"]) .kartu{padding:12px 32px}
+.auth:has(input[name="nama"]) h2{font-size:19px}
+.auth:has(input[name="nama"]) label{margin:4px 0;font-size:12px}
+.auth:has(input[name="nama"]) input{padding:5px 12px;margin-top:1px;font-size:13px}
+.auth:has(input[name="nama"]) .tombol{padding:7px;margin-top:6px}
+.auth:has(input[name="nama"]) .kartu>p{margin-top:4px}
+/* Registrasi: jarak dibuat lebih lega */
+.auth:has(input[name="nama"]) .kartu{padding:24px 32px}
+.auth:has(input[name="nama"]) h2{font-size:22px;margin-top:6px}
+.auth:has(input[name="nama"]) label{margin:12px 0;font-size:13px}
+.auth:has(input[name="nama"]) input{padding:9px 12px;margin-top:4px;font-size:14px}
+.auth:has(input[name="nama"]) .tombol{padding:10px;margin-top:8px}
+.auth:has(input[name="nama"]) .kartu>p{margin-top:12px}
+
+/* Sisi kiri tetap di posisi yang sama pada Login dan Registrasi */
+@media(min-width:761px){
+  .auth>section:not(.kartu){align-self:start;height:calc(100vh - 100px);align-content:center}
+}
+
+/* Registrasi: jarak atas bawah dan posisi sisi kiri */
+@media(min-width:761px){
+  /* kotak putih turun, ada jarak dari "Kembali ke Beranda" */
+  .auth:has(input[name="nama"]){padding-top:110px;padding-bottom:24px;row-gap:40px}
+
+  /* sisi kiri berada di tengah, sejajar dengan kotak putih */
+  .auth:has(input[name="nama"])>section:not(.kartu){align-self:center;height:auto}
+}
