@@ -3,7 +3,7 @@
 $host = "localhost";
 $user = "root";
 $password = "";
-$database = "ai sehatify";
+$database = "ai_sehatify";
 
 $conn = mysqli_connect(
     $host,
