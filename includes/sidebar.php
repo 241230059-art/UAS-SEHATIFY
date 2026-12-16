@@ -1,41 +1,32 @@
-
 <?php
-$currentPage = basename($_SERVER['PHP_SELF']);
+/* Sidebar halaman pengguna (login). Memakai $page dari router index.php. */
+/** @var string $page */
+$page = $page ?? ($_GET['page'] ?? 'dashboard');
+$menuSidebar = [
+    'dashboard' => ['▦', 'Dashboard'],
+    'riwayat'   => ['◷', 'Riwayat Penilaian'],
+    'profil'    => ['♙', 'Profil'],
+];
+// Halaman hasil dibuka dari riwayat/penilaian, jadi menu Riwayat ikut menyala.
+$menuAktif = ($page === 'hasil') ? 'riwayat' : $page;
 ?>
-
 <aside class="sidebar">
-    <div class="sidebar-brand">
-        <img src="../assets/img/Logo sehatify.png" alt="Logo Sehatify">
-        <div class="brand-text">
-            <h2>Sehatify</h2>
-            <span>Portal Kesehatan Kampus</span>
-        </div>
-    </div>
+    <a class="merek" href="index.php?page=dashboard">
+        <img src="assets/img/logo.png" alt="Logo Sehatify">
+        <span class="merek-teks"><strong>Sehatify</strong><small>Portal Kesehatan Kampus</small></span>
+    </a>
 
-    <nav class="sidebar-menu">
-        <a href="dashboard.php"
-           class="menu-item <?= $currentPage === 'dashboard.php' ? 'active' : '' ?>">
-            <span class="menu-icon">▦</span>
-            <span>Dashboard</span>
-        </a>
-
-        <a href="riwayat.php"
-           class="menu-item <?= $currentPage === 'riwayat.php' ? 'active' : '' ?>">
-            <span class="menu-icon">◷</span>
-            <span>Riwayat Penilaian</span>
-        </a>
-
-        <a href="profil.php"
-           class="menu-item <?= $currentPage === 'profil.php' ? 'active' : '' ?>">
-            <span class="menu-icon">♙</span>
-            <span>Profil</span>
-        </a>
+    <nav class="menu-daftar" aria-label="Menu utama">
+        <?php foreach ($menuSidebar as $kunci => [$ikon, $nama]): ?>
+            <a class="menu <?= $menuAktif === $kunci ? 'aktif' : '' ?>" href="index.php?page=<?= $kunci ?>"
+               <?= $menuAktif === $kunci ? 'aria-current="page"' : '' ?>>
+                <span class="menu-ikon" aria-hidden="true"><?= $ikon ?></span><span><?= $nama ?></span>
+            </a>
+        <?php endforeach; ?>
     </nav>
 
-    <div class="sidebar-bottom">
-        <a href="../proses/logout.php" class="menu-item logout-item">
-            <span class="menu-icon">⇥</span>
-            <span>Keluar</span>
-        </a>
-    </div>
+    <form class="keluar" method="post" action="proses/logout.php">
+        <input type="hidden" name="token" value="<?= token() ?>">
+        <button type="submit" class="menu"><span class="menu-ikon" aria-hidden="true">⇥</span><span>Keluar</span></button>
+    </form>
 </aside>

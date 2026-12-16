@@ -1,0 +1,66 @@
+/* Layout halaman pengguna: sidebar 260 px, topbar 72 px, isi responsif.
+   Hanya berlaku bila <body class="app"> (halaman setelah login). */
+body.app { background: #F3F5F3; color: #252525; font-family: 'Poppins', sans-serif; }
+
+body.app .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: 260px; height: 100vh; z-index: 20;
+    display: flex; flex-direction: column; gap: 0;
+    padding: 20px 14px 16px; background: #FFFFFF; border-right: 1px solid #E5E7EB; overflow-y: auto;
+}
+body.app .sidebar .merek {
+    display: flex; align-items: center; gap: 10px; padding: 0 6px; margin-bottom: 30px;
+    color: #16834A; text-decoration: none;
+}
+body.app .sidebar .merek img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+body.app .sidebar .merek-teks { display: flex; flex-direction: column; line-height: 1.25; }
+body.app .sidebar .merek-teks strong { font-size: 18px; font-weight: 700; }
+body.app .sidebar .merek-teks small { font-size: 10px; color: #6B7280; font-weight: 400; }
+
+body.app .menu-daftar { display: flex; flex-direction: column; gap: 6px; }
+body.app .sidebar .menu {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px;
+    border: 0; border-radius: 10px; background: none; color: #454545; text-align: left; text-decoration: none;
+    font: 500 14px 'Poppins', sans-serif; cursor: pointer; transition: background .2s, color .2s;
+}
+body.app .sidebar .menu:hover { background: #EDF8F0; color: #16834A; }
+body.app .sidebar .menu.aktif { background: #16834A; color: #FFFFFF; }
+body.app .sidebar .menu-ikon { width: 20px; text-align: center; font-size: 16px; }
+body.app .sidebar .keluar { margin-top: auto; padding-top: 12px; border-top: 1px solid #E5E7EB; }
+body.app .sidebar .keluar .menu:hover { background: #FEE2E2; color: #DC2626; }
+
+body.app .konten { margin-left: 260px; padding: 0; min-height: 100vh; background: #F3F5F3; }
+
+body.app .topbar {
+    position: sticky; top: 0; z-index: 10; height: 72px; margin: 0; padding: 0 30px;
+    display: flex; align-items: center; justify-content: flex-end; text-align: left;
+    background: #FFFFFF; border-bottom: 1px solid #E5E7EB;
+}
+body.app .topbar-user { display: flex; align-items: center; gap: 12px; }
+body.app .user-avatar {
+    width: 40px; height: 40px; border-radius: 50%; background: #16834A; color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600;
+}
+body.app .user-info { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+body.app .user-info strong { font-size: 14px; font-weight: 600; }
+body.app .user-info span { font-size: 12px; color: #6B7280; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+
+body.app .isi { padding: 24px 30px 32px; }
+
+@media (max-width: 900px) {
+    body.app .sidebar { width: 220px; }
+    body.app .konten { margin-left: 220px; }
+    body.app .isi { padding: 20px; }
+}
+@media (max-width: 700px) {
+    body.app .sidebar {
+        position: static; width: 100%; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center;
+        gap: 8px; padding: 12px 14px; border-right: 0; border-bottom: 1px solid #E5E7EB;
+    }
+    body.app .sidebar .merek { margin-bottom: 0; flex: 1 0 100%; }
+    body.app .menu-daftar { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    body.app .sidebar .menu { width: auto; padding: 8px 12px; font-size: 13px; }
+    body.app .sidebar .keluar { margin: 0 0 0 auto; padding: 0; border: 0; }
+    body.app .konten { margin-left: 0; }
+    body.app .topbar { position: static; height: 60px; padding: 0 16px; }
+    body.app .isi { padding: 16px; }
+}

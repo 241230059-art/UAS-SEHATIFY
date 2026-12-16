@@ -1,17 +1,11 @@
-
 <?php
-
-// Memulai session jika belum aktif
+/* Memastikan pengguna sudah login; bila belum, arahkan ke halaman login. */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Memeriksa apakah pengguna sudah login
-if (!isset($_SESSION['id_pengguna'])) {
+require_once __DIR__ . '/helpers.php';
 
-    // Jika belum login, arahkan ke halaman login
-    header("Location: ../login.php");
-    exit;
+if (empty($_SESSION['id_pengguna'])) {
+    pindah('login', 'Silakan login terlebih dahulu.');
 }
-
-?>
