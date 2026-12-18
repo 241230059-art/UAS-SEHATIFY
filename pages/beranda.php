@@ -1,13 +1,19 @@
 <nav class="nav"><a class="merek" href="index.php"><img src="assets/img/logo.png" alt="">Sehatify</a>
 <a href="index.php">Beranda</a>
-<span><a href="index.php?page=login">Masuk</a> <a class="tombol" href="index.php?page=registrasi">Registrasi</a></span></nav>
+<span>
+<?php if (empty($_SESSION['id_pengguna'])): ?>
+<a href="index.php?page=login">Masuk</a> <a class="tombol" href="index.php?page=registrasi">Registrasi</a>
+<?php else: ?>
+<a class="tombol" href="index.php?page=dashboard">Dashboard</a>
+<?php endif ?>
+</span></nav>
 
 <section class="hero">
   <div>
     <span class="label">Platform Penilaian Gaya Hidup Mahasiswa</span>
     <h1>Mulai Langkah Kecil Menuju <span>Pola Hidup Sehat</span></h1>
     <p>Kenali kebiasaan tidur, aktivitas fisik, pola makan, dan minum Anda melalui penilaian sederhana.</p>
-    <a class="tombol" href="index.php?page=<?= empty($_SESSION['id_pengguna'])?'login':'data_diri' ?>">Mulai Penilaian →</a>
+    <a class="tombol" href="index.php?page=<?= empty($_SESSION['id_pengguna'])?'registrasi':'data_diri' ?>">Mulai Penilaian →</a>
   </div>
   <div class="hero-gambar">
     <img src="assets/img/hero-sehat.png" alt="Empat aspek pola hidup sehat">

@@ -1,12 +1,11 @@
 <?php
-
+/* Memastikan pengguna sudah login; bila belum, arahkan ke halaman login. */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (!isset($_SESSION['id_pengguna'])) {
-    header("Location: ../pages/login.php");
-    exit;
-}
+require_once __DIR__ . '/helpers.php';
 
-?>
+if (empty($_SESSION['id_pengguna'])) {
+    pindah('login', 'Silakan login terlebih dahulu.');
+}
