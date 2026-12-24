@@ -1,0 +1,853 @@
+/* ==========================================================
+   penilaian.css - Sehatify
+   Dipakai oleh: template_kuesioner.php (halaman kuesioner
+   Pola Tidur, Aktivitas Fisik, Pola Makan, Kebiasaan Minum)
+   dan data_diri.php
+   ========================================================== */
+
+/* Token khusus halaman penilaian (tidak menimpa style.css) */
+:root {
+  --pn-bg: #EDFFEF;
+  --pn-radius-card: 20px;
+  --pn-radius-btn: 30px;
+}
+
+body.standalone * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.standalone {
+  font-family: var(--font-family, 'Poppins', sans-serif);
+  background: var(--pn-bg);
+  color: var(--text-primary, #252525);
+}
+
+/* ==========================================================
+   1. LAYOUT HALAMAN (sidebar, topbar, konten)
+   Hanya berlaku bila <body class="standalone">
+   ========================================================== */
+
+body.standalone .sidebar {
+  width: 195px;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: var(--white, #fff);
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+body.standalone .logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 40px;
+}
+
+body.standalone .logo-icon { color: var(--primary, #16834A); font-size: 27px; }
+body.standalone .logo h2 { color: var(--primary, #16834A); font-size: 18px; }
+body.standalone .logo small { font-size: 9px; color: var(--text-secondary, #6B7280); }
+
+body.standalone .menu { display: flex; flex-direction: column; gap: 10px; }
+
+body.standalone .menu a {
+  text-decoration: none;
+  color: #666;
+  font-size: 12px;
+  padding: 11px;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+body.standalone .menu a:hover {
+  color: var(--primary, #16834A);
+  background: var(--secondary, #DDF3E3);
+}
+
+body.standalone .logout {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+}
+
+body.standalone .logout a { text-decoration: none; font-size: 12px; color: #666; }
+
+body.standalone .topbar {
+  height: 65px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 195px;
+  background: var(--white, #fff);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 35px;
+  z-index: 5;
+}
+
+body.standalone .user { display: flex; align-items: center; gap: 10px; }
+
+body.standalone .avatar {
+  width: 36px;
+  height: 36px;
+  background: var(--primary, #16834A);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+}
+
+body.standalone .user-name { font-size: 12px; font-weight: 700; }
+body.standalone .user-email { font-size: 10px; color: var(--text-secondary, #6B7280); }
+
+body.standalone .main {
+  margin-left: 195px;
+  padding: 95px 35px 45px;
+  min-height: 100vh;
+}
+
+body.standalone .container { max-width: 1000px; margin: auto; }
+
+/* pembungkus konten saat dimuat lewat index.php */
+.pn-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ==========================================================
+   2. STEPPER
+   ========================================================== */
+
+.stepper {
+  display: flex;
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #E5E7EB);
+  border-radius: 20px;
+  padding: 24px 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+}
+
+.step {
+  flex: 1;
+  position: relative;
+  text-align: center;
+}
+
+/* garis penghubung ke step sebelumnya */
+.step:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: #DDE8DF;
+}
+
+.step.completed::before,
+.step.active::before {
+  background: var(--primary, #16834A);
+}
+
+.circle {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: #E8F0E9;
+  color: #849487;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.completed .circle {
+  background: #A6E9BA;
+  color: var(--primary, #16834A);
+}
+
+.active .circle {
+  background: var(--primary, #16834A);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--secondary, #DDF3E3);
+}
+
+.step strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.step small {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--text-secondary, #6B7280);
+}
+
+.completed small,
+.active small {
+  color: var(--primary, #16834A);
+  font-weight: 600;
+}
+
+.active small {
+  background: var(--secondary, #DDF3E3);
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+/* ==========================================================
+   3. HEADING HALAMAN
+   ========================================================== */
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.label-step {
+  display: inline-block;
+  background: var(--secondary, #DDF3E3);
+  color: var(--primary, #16834A);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: var(--text-secondary, #6B7280);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.privacy {
+  background: var(--white, #fff);
+  color: var(--primary, #16834A);
+  border: 1px solid var(--border, #E5E7EB);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   4. PROGRESS PENGISIAN
+   ========================================================== */
+
+.progress-card {
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #E5E7EB);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--primary, #16834A);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.progress-bg {
+  height: 8px;
+  background: #E5F0E8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--primary, #16834A);
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+/* ==========================================================
+   5. KARTU PERTANYAAN
+   ========================================================== */
+
+.question-card {
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #E5E7EB);
+  border-radius: var(--pn-radius-card);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+}
+
+.question-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.question-code {
+  display: inline-block;
+  color: #fff;
+  background: var(--primary, #16834A);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.question-tag {
+  display: inline-block;
+  color: var(--primary, #16834A);
+  background: #E5F5EA;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.question-hint {
+  margin: -8px 0 16px;
+  font-size: 12px;
+  color: var(--text-secondary, #6B7280);
+}
+
+.question-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================
+   6. PILIHAN JAWABAN
+   ========================================================== */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* opsional: 2 kolom (dipakai kuesioner tidur & aktivitas) */
+.options.options-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--radius-input, 8px);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.option:hover { background: #F0FAF3; }
+
+.option:has(input:checked) {
+  background: #E3F5EA;
+  color: var(--primary, #16834A);
+  font-weight: 600;
+}
+
+/* radio custom */
+.option input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid #E3E9E4;
+  border-radius: 50%;
+  background: #E3E9E4;
+  cursor: pointer;
+  transition: border .15s ease, background .15s ease;
+}
+
+.option input:checked {
+  border: 5px solid var(--primary, #16834A);
+  background: #fff;
+}
+
+.option input:focus-visible {
+  outline: 2px solid var(--primary, #16834A);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   7. INFO "SEMUA PERTANYAAN TELAH DIJAWAB"
+   ========================================================== */
+
+.info-complete {
+  background: #E3F5E9;
+  color: var(--primary, #16834A);
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+
+/* ==========================================================
+   7b. KARTU JUDUL + PROGRESS, GARIS PEMISAH OPSI, ICON INFO
+   ========================================================== */
+
+.heading-card {
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #E5E7EB);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+}
+
+.heading-card .heading { margin-bottom: 18px; }
+.heading-card .progress-info { margin-bottom: 8px; }
+
+.option { box-shadow: inset 0 -1px 0 #EEF3EF; }
+.option:has(input:checked) { box-shadow: none; }
+
+.info-complete {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary, #16834A);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+/* ==========================================================
+   8. NAVIGASI & TOMBOL
+   ========================================================== */
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: none;
+  text-decoration: none;
+  border-radius: var(--pn-radius-btn);
+  padding: 0 24px;
+  font-family: var(--font-family, 'Poppins', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, transform .15s ease, box-shadow .2s ease;
+}
+
+.btn-back {
+  background: var(--secondary, #DDF3E3);
+  color: var(--primary, #16834A);
+}
+
+.btn-back:hover { background: #cdeed7; }
+
+.btn-next {
+  background: var(--primary, #16834A);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(22, 131, 74, .25);
+}
+
+.btn-next:hover:not(:disabled) {
+  background: #106A3B;
+  transform: translateY(-1px);
+}
+
+.btn-next:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================
+   9. FORM DATA DIRI (data_diri.php)
+   ========================================================== */
+
+.form-card {
+  background: var(--white, #fff);
+  border: 1px solid var(--border, #E5E7EB);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+}
+
+.form-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-desc {
+  font-size: 12px;
+  color: var(--text-secondary, #6B7280);
+  max-width: 280px;
+}
+
+.badge-required {
+  background: #B9F0C9;
+  color: var(--primary, #16834A);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.alert-danger {
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.form-group label.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height:20px;
+}
+
+.form-label .req { color: #DC2626; }
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 16px;
+  box-sizing:border-box;
+  background: var(--secondary, #DDF3E3);
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.input-wrap:focus-within {
+  background: var(--white, #fff);
+  border-color: var(--primary, #16834A);
+}
+
+.input-icon {
+  color: var(--text-secondary, #6B7280);
+  font-size: 14px;
+}
+
+.input-wrap input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--font-family, 'Poppins', sans-serif);
+  font-size: 14px;
+  color: var(--text-primary, #252525);
+}
+
+.input-wrap input::placeholder { color: var(--text-secondary, #6B7280); }
+
+.input-suffix {
+  font-size: 12px;
+  color: var(--text-secondary, #6B7280);
+}
+
+.input-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary, #16834A);
+  color: #fff;
+  font-size: 11px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-wrap.valid .input-check { display: inline-flex; }
+
+/* pilihan jenis kelamin */
+.gender-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 46px;
+  min-height: 46px;
+  padding: 3px;
+  box-sizing: border-box;
+  background: var(--secondary, #DDF3E3);
+  border-radius: 999px;
+}
+
+.gender-toggle label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.gender-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.gender-toggle label:has(input:checked) {
+  background: var(--primary, #16834A);
+  color: #fff;
+  font-weight: 600;
+}
+
+.gender-toggle label:has(input:focus-visible) {
+  outline: 2px solid var(--primary, #16834A);
+  outline-offset: 2px;
+}
+
+.form-submit {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-block {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 999px;
+}
+
+.form-note {
+  font-size: 11px;
+  color: var(--text-secondary, #6B7280);
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 20px; }
+  .form-head { flex-direction: column; }
+}
+
+/* ==========================================================
+   10. RESPONSIF
+   ========================================================== */
+
+@media (max-width: 900px) {
+  .options.options-2col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 800px) {
+  body.standalone .sidebar { width: 65px; padding: 20px 8px; }
+  body.standalone .logo { justify-content: center; }
+  body.standalone .logo-text, body.standalone .menu-text, body.standalone .logout-text { display: none; }
+  body.standalone .menu a { text-align: center; font-size: 17px; }
+  body.standalone .topbar { left: 65px; padding: 0 15px; }
+  body.standalone .main { margin-left: 65px; padding: 85px 15px 30px; }
+}
+
+@media (max-width: 550px) {
+  .stepper { padding: 20px 5px; }
+  .step strong { font-size: 8px; }
+  .step small { font-size: 7px; }
+  .circle { width: 25px; height: 25px; }
+  .heading { display: block; }
+  .privacy { display: inline-block; margin-top: 12px; }
+  h1 { font-size: 22px; }
+  .question-card { padding: 18px; }
+  .question-card h3 { font-size: 14px; }
+  .navigation { flex-wrap: wrap; }
+  .btn { padding: 0 16px; }
+}
+.form-row {
+  align-items: start;
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+.form-row .input-wrap,
+.form-row .gender-toggle {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+
+.form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px !important;
+  align-items: start !important;
+}
+
+.form-row > .form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  align-self: start !important;
+}
+
+.form-row > .form-group > label.form-label {
+  margin: 0 !important;
+  line-height: 20px !important;
+  min-height: 20px !important;
+}
+
+.form-row .input-wrap,
+.form-row .gender-toggle {
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 999px !important;
+}
+
+.form-row .gender-toggle {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  padding: 3px !important;
+  background: var(--secondary, #DDF3E3) !important;
+  overflow: hidden !important;
+}
+
+.form-row .gender-toggle label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  line-height: 1 !important;
+}
+
+.form-row .gender-toggle label:has(input:checked) {
+  background: var(--primary, #16834A) !important;
+  color: #fff !important;
+}
+
+.form-row {
+  grid-template-rows: auto 46px !important;
+  row-gap: 8px !important;
+  align-items: center !important;
+}
+
+.form-row > .form-group {
+  display: contents !important;
+}
+
+.form-row > .form-group > label.form-label {
+  grid-row: 1 !important;
+  align-self: end !important;
+}
+
+.form-row > .form-group > .input-wrap,
+.form-row > .form-group > .gender-toggle {
+  grid-row: 2 !important;
+  height: 46px !important;
+  align-self: stretch !important;
+}

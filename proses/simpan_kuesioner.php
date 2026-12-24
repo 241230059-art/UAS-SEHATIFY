@@ -8,7 +8,7 @@ if (
     !isset($_SESSION['id_pengguna']) ||
     !isset($_SESSION['id_penilaian'])
 ) {
-    header("Location: ../pages/login.php");
+    header("Location: ../index.php?page=login");
     exit;
 }
 
@@ -27,28 +27,24 @@ $jawaban = $_POST['jawaban'] ?? [];
 $urutan = [
     'tidur' => [
         'jumlah' => 5,
-        'lanjut' => '../pages/kuesioner_aktivitas.php'
+        'nama_aspek' => 'Pola Tidur',
+        'lanjut' => 'kuesioner_aktivitas'
     ],
     'aktivitas' => [
         'jumlah' => 4,
-        'lanjut' => '../pages/kuesioner_makan.php'
+        'nama_aspek' => 'Aktivitas Fisik',
+        'lanjut' => 'kuesioner_makan'
     ],
     'makan' => [
         'jumlah' => 6,
-        'lanjut' => '../pages/kuesioner_minum.php'
+        'nama_aspek' => 'Pola Makan',
+        'lanjut' => 'kuesioner_minum'
     ],
     'minum' => [
         'jumlah' => 3,
-        'lanjut' => '../pages/hasil.php'
+        'nama_aspek' => 'Kebiasaan Minum',
+        'lanjut' => 'hasil'
     ]
-];
-
-// Nama aspek sesuai jenis kuesioner.
-$urutanNama = [
-    'tidur' => 'Pola Tidur',
-    'aktivitas' => 'Aktivitas Fisik',
-    'makan' => 'Pola Makan',
-    'minum' => 'Kebiasaan Minum'
 ];
 
 // Validasi jenis kuesioner.
@@ -56,25 +52,24 @@ if (!isset($urutan[$jenis])) {
     exit("Jenis kuesioner tidak valid.");
 }
 
-$nama_aspek = $urutanNama[$jenis];
+$config = $urutan[$jenis];
+$nama_aspek = $config['nama_aspek'];
 
 // Validasi jumlah jawaban.
 if (
     !is_array($jawaban) ||
-    count($jawaban) !== $urutan[$jenis]['jumlah']
+    count($jawaban) !== $config['jumlah']
 ) {
     exit("Semua pertanyaan wajib dijawab.");
 }
 
 try {
 
-    // Aktifkan mode error MySQL agar kesalahan terdeteksi.
     mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-    // Mulai transaksi database.
     mysqli_begin_transaction($conn);
 
-    // Periksa apakah sesi penilaian milik pengguna yang login.
+    // Periksa kepemilikan sesi penilaian.
     $cek = mysqli_prepare(
         $conn,
         "SELECT id_penilaian
@@ -97,25 +92,34 @@ try {
 
     mysqli_stmt_close($cek);
 
-    // Siapkan query untuk menyimpan jawaban.
+    // Periksa apakah pilihan benar-benar milik pertanyaan
+    // dan aspek yang sedang dikerjakan.
+    $validasi = mysqli_prepare(
+        $conn,
+        "SELECT 1
+         FROM pertanyaan p
+         JOIN pilihan_jawaban pl
+             ON p.id_pertanyaan = pl.id_pertanyaan
+         JOIN indikator i
+             ON p.id_indikator = i.id_indikator
+         JOIN aspek_penilaian a
+             ON i.id_aspek = a.id_aspek
+         WHERE p.id_pertanyaan = ?
+           AND pl.id_pilihan = ?
+           AND a.nama_aspek = ?
+         LIMIT 1"
+    );
+
+    // Query simpan atau perbarui jawaban.
     $simpan = mysqli_prepare(
         $conn,
         "INSERT INTO jawaban_penilaian
-        (id_penilaian, id_pertanyaan, id_pilihan)
-        SELECT ?, p.id_pertanyaan, pl.id_pilihan
-        FROM pertanyaan p
-        JOIN pilihan_jawaban pl
-            ON p.id_pertanyaan = pl.id_pertanyaan
-        JOIN indikator i
-            ON p.id_indikator = i.id_indikator
-        JOIN aspek_penilaian a
-            ON i.id_aspek = a.id_aspek
-        WHERE p.id_pertanyaan = ?
-          AND pl.id_pilihan = ?
-          AND a.nama_aspek = ?"
+            (id_penilaian, id_pertanyaan, id_pilihan)
+         VALUES (?, ?, ?)
+         ON DUPLICATE KEY UPDATE
+            id_pilihan = VALUES(id_pilihan)"
     );
 
-    // Simpan setiap jawaban.
     foreach ($jawaban as $id_pertanyaan => $id_pilihan) {
 
         $id_pertanyaan = (int) $id_pertanyaan;
@@ -125,37 +129,56 @@ try {
             throw new Exception("ID pertanyaan atau pilihan tidak valid.");
         }
 
+        // Validasi pilihan jawaban.
         mysqli_stmt_bind_param(
-            $simpan,
-            "iiis",
-            $id_penilaian,
+            $validasi,
+            "iis",
             $id_pertanyaan,
             $id_pilihan,
             $nama_aspek
         );
 
-        mysqli_stmt_execute($simpan);
+        mysqli_stmt_execute($validasi);
 
-        if (mysqli_stmt_affected_rows($simpan) !== 1) {
-            throw new Exception("Pilihan jawaban tidak valid.");
+        if (mysqli_stmt_get_result($validasi)->num_rows !== 1) {
+            throw new Exception(
+                "Pilihan jawaban tidak sesuai dengan pertanyaan."
+            );
         }
+
+        // Simpan jawaban atau perbarui jika sudah ada.
+        mysqli_stmt_bind_param(
+            $simpan,
+            "iii",
+            $id_penilaian,
+            $id_pertanyaan,
+            $id_pilihan
+        );
+
+        mysqli_stmt_execute($simpan);
     }
 
+    mysqli_stmt_close($validasi);
     mysqli_stmt_close($simpan);
 
-    // Jika semua berhasil, simpan transaksi.
+    // Simpan seluruh transaksi.
     mysqli_commit($conn);
 
-    // Lanjut ke kuesioner berikutnya.
-    header("Location: " . $urutan[$jenis]['lanjut']);
+    // Arahkan ke halaman berikutnya melalui index.php.
+    header(
+        "Location: ../index.php?page=" . $config['lanjut']
+    );
     exit;
 
 } catch (Throwable $e) {
 
-    // Batalkan penyimpanan jika terjadi kesalahan.
     mysqli_rollback($conn);
 
     echo "Gagal menyimpan jawaban: "
-        . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8');
+        . htmlspecialchars(
+            $e->getMessage(),
+            ENT_QUOTES,
+            'UTF-8'
+        );
 }
 ?>

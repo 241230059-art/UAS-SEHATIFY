@@ -90,8 +90,10 @@ try {
     <p class="catatan">Rekomendasi bersifat umum dan bukan pengganti konsultasi tenaga kesehatan.</p>
 
     <div class="aksi">
-        <a class="btn garis" href="index.php?page=dashboard">← Kembali ke Dashboard</a>
+        <div class="aksi">
+        <a class="btn garis" href="index.php?page=riwayat">← Kembali ke Riwayat Penilaian</a>
         <a class="btn utama" href="proses/unduh_hasil.php?id=<?= (int) $hasil['penilaian']['id_penilaian'] ?>">⬇ Unduh Hasil (PDF)</a>
+    </div>
     </div>
 <?php endif; ?>
 </div>

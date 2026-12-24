@@ -8,11 +8,11 @@
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {
-    $conn = mysqli_connect('localhost', 'root', '', 'db_uas_sehatify');
+    $conn = mysqli_connect('localhost', 'root', '', 'ai sehatify');
     mysqli_set_charset($conn, 'utf8mb4');
 } catch (mysqli_sql_exception $ex) {
     die('Koneksi database gagal: ' . htmlspecialchars($ex->getMessage(), ENT_QUOTES, 'UTF-8')
-        . '<br>Pastikan MySQL di XAMPP menyala dan database db_uas_sehatify sudah di-import.');
+        . '<br>Pastikan MySQL di XAMPP menyala dan database ai_sehatify sudah di-import.');
 }
 
 $koneksi = $conn;
